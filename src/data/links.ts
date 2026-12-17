@@ -10,7 +10,9 @@ export const POLO_INFO = {
   whatsappStudentMessage:
     'Olá! Já sou aluno da Uninter Alto Taquari e preciso de atendimento do polo.',
   address: 'Av. Angélica, 75 – Sala 3, Centro • Alto Taquari - MT',
-  hours: 'Seg a Sex: 9h às 19h • Sáb: 8h às 12h',
+  hoursWeekday: 'Seg a Sex: 9h às 12h • 14h às 19h24',
+  hoursSaturday: 'Sábado: 9h às 12h • 13h às 18h24',
+  hoursTimezone: 'Horário de Brasília',
   instagramHandle: '@uninter.taquari',
   instagramUrl: 'https://www.instagram.com/uninter.taquari/',
   univirtusUrl: 'https://univirtus.uninter.com/ava/web/',

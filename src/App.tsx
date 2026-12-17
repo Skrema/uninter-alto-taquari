@@ -246,9 +246,17 @@ function App() {
               <p className="mt-0.5 text-[13px] text-slate-600">
                 {POLO_INFO.address}
               </p>
-              <div className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
-                <Clock className="h-3.5 w-3.5 text-[#003A70]" />
-                <span>{POLO_INFO.hours}</span>
+              <div className="mt-2 space-y-1 text-xs text-slate-600">
+                <div className="flex items-start gap-1.5">
+                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#003A70]" />
+                  <div>
+                    <p>{POLO_INFO.hoursWeekday}</p>
+                    <p>{POLO_INFO.hoursSaturday}</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                      {POLO_INFO.hoursTimezone}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

@@ -14,6 +14,10 @@ export const POLO_INFO = {
   instagramHandle: '@uninter.taquari',
   instagramUrl: 'https://www.instagram.com/uninter.taquari/',
   univirtusUrl: 'https://univirtus.uninter.com/ava/web/',
+  studentProtocolUrl: 'https://login.uninter.com/protocolo',
+  studentPaymentsUrl: 'https://login.uninter.com/pagamentos',
+  studentDigitalSecretaryUrl: 'https://login.uninter.com/secretariadigital',
+  studentServicePricesUrl: 'https://www.uninter.com/tabela-de-precos-de-servicos/',
   coursesUrl:
     'https://www.uninter.com/graduacao/a-distancia/?utm_source=instagram&utm_medium=bio&utm_campaign=polo_alto_taquari',
   portalUrl:

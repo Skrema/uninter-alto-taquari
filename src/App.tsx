@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import {
+  Award,
   BookOpen,
   Check,
+  ClipboardList,
   Clock,
   Copy,
+  CreditCard,
+  FileText,
   Globe,
   GraduationCap,
   Instagram,
@@ -175,11 +179,43 @@ function App() {
             <section aria-label="Opções para alunos" className="space-y-3">
               <ActionCard
                 variant="primary"
-                title="Entrar no Univirtus (AVA)"
-                description="Acesse suas aulas, disciplinas, provas, notas, boletos e materiais do curso."
-                actionLabel="Acessar Univirtus"
+                title="Univirtus — Aulas e APOLs"
+                description="Acesse o AVA para assistir às aulas, fazer APOLs, provas e acompanhar notas."
+                actionLabel="Entrar no Univirtus"
                 href={POLO_INFO.univirtusUrl}
                 icon={<BookOpen className="h-5 w-5" />}
+              />
+
+              <ActionCard
+                title="Gerar boleto e pagamentos"
+                description="Emita 2ª via de boleto, acompanhe mensalidades e realize pagamentos."
+                actionLabel="Acessar pagamentos"
+                href={POLO_INFO.studentPaymentsUrl}
+                icon={<CreditCard className="h-5 w-5" />}
+              />
+
+              <ActionCard
+                title="Solicitar serviço (Protocolo)"
+                description="Peça declaração de matrícula, histórico, aproveitamento e outros serviços."
+                actionLabel="Abrir protocolo"
+                href={POLO_INFO.studentProtocolUrl}
+                icon={<ClipboardList className="h-5 w-5" />}
+              />
+
+              <ActionCard
+                title="Secretaria Digital — Diploma e Certificado"
+                description="Solicite e acompanhe a emissão do seu diploma ou certificado."
+                actionLabel="Acessar Secretaria Digital"
+                href={POLO_INFO.studentDigitalSecretaryUrl}
+                icon={<Award className="h-5 w-5" />}
+              />
+
+              <ActionCard
+                title="Tabela de preços de serviços"
+                description="Consulte os valores oficiais dos serviços acadêmicos da Uninter."
+                actionLabel="Ver tabela de serviços"
+                href={POLO_INFO.studentServicePricesUrl}
+                icon={<FileText className="h-5 w-5" />}
               />
 
               <ActionCard

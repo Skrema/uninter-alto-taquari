@@ -161,7 +161,11 @@ function App() {
 
               <ActionCard
                 title="Agendar orientação com o Orientador Murillo"
-                description="Escolha o melhor dia e horário para atendimento personalizado sobre seu curso ou matrícula."
+                description="Terça a Sábado, das 09h às 20h (Horário de Brasília/São Paulo)."
+                details={[
+                  'Fuso horário: verifique no canto superior direito da agenda. Alto Taquari segue Brasília, mas seu aparelho pode exibir no horário de MT (-1h).',
+                  'Link do Meet enviado por e-mail após agendar. Anote suas dúvidas antes da chamada.',
+                ]}
                 actionLabel="Agendar horário"
                 href={POLO_INFO.scheduleOrientationUrl}
                 icon={<CalendarCheck className="h-5 w-5" />}
@@ -238,7 +242,11 @@ function App() {
 
               <ActionCard
                 title="Agendar orientação com o Orientador Murillo"
-                description="Marque um horário para tirar dúvidas acadêmicas, organizar estudos ou atendimento no polo."
+                description="Terça a Sábado, das 09h às 20h (Horário de Brasília/São Paulo)."
+                details={[
+                  'Fuso horário: verifique no canto superior direito da agenda. Alto Taquari segue Brasília, mas seu aparelho pode exibir no horário de MT (-1h).',
+                  'Traga seu RU e anote suas dúvidas. Link do Meet enviado por e-mail após agendar.',
+                ]}
                 actionLabel="Agendar horário"
                 href={POLO_INFO.scheduleOrientationUrl}
                 icon={<CalendarCheck className="h-5 w-5" />}

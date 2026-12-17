@@ -8,6 +8,7 @@ interface ActionCardProps {
   href: string;
   icon: ReactNode;
   variant?: 'primary' | 'whatsapp' | 'default';
+  details?: string[];
 }
 
 function ActionCard({
@@ -17,6 +18,7 @@ function ActionCard({
   href,
   icon,
   variant = 'default',
+  details,
 }: ActionCardProps) {
   const cardClasses =
     variant === 'primary'
@@ -56,6 +58,19 @@ function ActionCard({
         <p className={`mt-1 text-[13px] leading-relaxed ${descClasses}`}>
           {description}
         </p>
+        {details && details.length > 0 && (
+          <ul
+            className={`mt-2 space-y-1 rounded-xl px-3 py-2 text-xs leading-relaxed ${
+              variant === 'default'
+                ? 'bg-amber-50 text-slate-700 border border-amber-200/80'
+                : 'bg-white/10 text-white/90'
+            }`}
+          >
+            {details.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
         <span
           className={`mt-3 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${actionClasses}`}
         >

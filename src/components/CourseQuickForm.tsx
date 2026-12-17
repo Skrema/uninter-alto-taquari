@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { MessageCircle, Sparkles } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { COURSE_MODALITIES, buildWhatsAppUrl } from '../data/links';
 
 function CourseQuickForm() {
@@ -11,7 +11,7 @@ function CourseQuickForm() {
     const cleanedCourse = courseInterest.trim();
     const message = cleanedCourse
       ? `Olá! Vim pelo Instagram e tenho interesse em ${modality} na área/curso de "${cleanedCourse}" pela Uninter Alto Taquari.`
-      : `Olá! Vim pelo Instagram e gostaria de saber sobre bolsas e valores para ${modality} na Uninter Alto Taquari.`;
+      : `Olá! Vim pelo Instagram e gostaria de saber valores e bolsas para ${modality} na Uninter Alto Taquari.`;
 
     window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
   };
@@ -19,20 +19,13 @@ function CourseQuickForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 backdrop-blur-md"
+      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
     >
-      <div className="flex items-center gap-2 text-[#F5B800]">
-        <Sparkles className="h-4 w-4 shrink-0" />
-        <span className="text-xs font-bold uppercase tracking-wider">
-          Consulta rápida de bolsa
-        </span>
-      </div>
-
-      <h2 className="mt-1 text-base font-bold text-white">
+      <h2 className="text-[15px] font-semibold text-slate-900">
         Qual curso você procura?
       </h2>
-      <p className="mt-0.5 text-xs text-white/75">
-        Selecione a modalidade e envie sua dúvida direto para o polo no WhatsApp.
+      <p className="mt-0.5 text-[13px] text-slate-600">
+        Escolha a modalidade e envie sua dúvida direto para o polo.
       </p>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
@@ -43,10 +36,10 @@ function CourseQuickForm() {
               key={item}
               type="button"
               onClick={() => setModality(item)}
-              className={`rounded-xl border px-2.5 py-2 text-left text-xs font-semibold transition-colors ${
+              className={`rounded-xl border px-3 py-2 text-left text-[13px] font-medium transition-colors ${
                 isSelected
-                  ? 'border-[#F5B800] bg-[#F5B800]/20 text-white'
-                  : 'border-white/10 bg-white/5 text-white/75 hover:border-white/25 hover:text-white'
+                  ? 'border-[#003A70] bg-[#003A70] text-white'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
               }`}
             >
               {item}
@@ -63,16 +56,16 @@ function CourseQuickForm() {
         type="text"
         value={courseInterest}
         onChange={(e) => setCourseInterest(e.target.value)}
-        placeholder="Ex.: Pedagogia, Administração, Engenharia..."
-        className="mt-3 w-full rounded-xl border border-white/15 bg-[#001429]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-[#F5B800] focus:outline-none"
+        placeholder="Digite o curso (ex.: Pedagogia, Administração...)"
+        className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#003A70] focus:bg-white focus:outline-none"
       />
 
       <button
         type="submit"
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5B800] px-4 py-2.5 text-sm font-bold text-[#002147] shadow-md transition-colors hover:bg-[#ffc71f] active:scale-[0.99]"
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5B800] px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#e5ab00]"
       >
-        <MessageCircle className="h-4 w-4" />
-        Consultar valor no WhatsApp
+        <MessageCircle className="h-4 w-4" strokeWidth={2} />
+        Consultar bolsa no WhatsApp
       </button>
     </form>
   );

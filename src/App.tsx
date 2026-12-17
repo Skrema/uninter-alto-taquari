@@ -160,18 +160,6 @@ function App() {
               <CourseQuickForm />
 
               <ActionCard
-                title="Agendar orientação com o Professor Murillo Philip"
-                description="Terça a Sábado, das 09h às 20h (Horário de Brasília/São Paulo)."
-                details={[
-                  'Fuso horário: verifique no canto superior direito da agenda. Alto Taquari segue Brasília, mas seu aparelho pode exibir no horário de MT (-1h).',
-                  'Link do Meet enviado por e-mail após agendar. Anote suas dúvidas antes da chamada.',
-                ]}
-                actionLabel="Agendar horário"
-                href={POLO_INFO.scheduleOrientationUrl}
-                icon={<CalendarCheck className="h-5 w-5" />}
-              />
-
-              <ActionCard
                 variant="primary"
                 title="Ver catálogo de cursos e se inscrever"
                 description="Mais de 500 cursos EAD e semipresenciais com suporte presencial em Alto Taquari."

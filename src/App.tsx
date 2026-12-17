@@ -15,6 +15,8 @@ import ActionCard from './components/ActionCard';
 import CourseQuickForm from './components/CourseQuickForm';
 import { POLO_INFO, buildWhatsAppUrl, type AudienceTab } from './data/links';
 
+const HERO_IMAGE_URL = `${import.meta.env.BASE_URL}hero-polo.jpg`;
+
 function App() {
   const [activeTab, setActiveTab] = useState<AudienceTab>('candidato');
   const [copiedAddress, setCopiedAddress] = useState(false);
@@ -30,19 +32,21 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] text-slate-900">
-      {/* Faixa institucional Uninter */}
-      <div className="bg-[#003A70] text-white">
+    <div className="min-h-screen bg-[#EEF2F6] text-slate-900">
+      {/* Barra superior institucional */}
+      <header className="sticky top-0 z-20 bg-[#003A70]/95 text-white backdrop-blur-md">
         <div className="mx-auto flex max-w-[460px] items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F5B800] text-base font-bold text-[#003A70]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5B800] text-base font-extrabold text-[#003A70] shadow-sm">
               U
             </div>
             <div>
               <p className="text-sm font-bold leading-tight tracking-wide">
                 {POLO_INFO.brand}
               </p>
-              <p className="text-xs text-white/80">{POLO_INFO.poloName}</p>
+              <p className="text-[11px] font-medium text-white/80">
+                {POLO_INFO.poloName}
+              </p>
             </div>
           </div>
 
@@ -50,36 +54,66 @@ function App() {
             href={POLO_INFO.univirtusUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
           >
             <BookOpen className="h-3.5 w-3.5 text-[#F5B800]" />
             Univirtus
           </a>
         </div>
         <div className="h-1 w-full bg-[#F5B800]" />
-      </div>
+      </header>
 
       <main className="mx-auto max-w-[460px] px-4 py-5">
-        {/* Cabeçalho claro */}
-        <header className="mb-4">
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">
-            Como podemos ajudar hoje?
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">{POLO_INFO.tagline}</p>
-        </header>
+        {/* Hero visual do Polo */}
+        <section className="relative overflow-hidden rounded-3xl bg-[#002855] shadow-lg shadow-[#003A70]/15">
+          <img
+            src={HERO_IMAGE_URL}
+            alt="Espaço de estudos Uninter Polo Alto Taquari"
+            className="h-44 w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#001F40] via-[#002855]/75 to-[#002855]/15" />
+
+          <div className="relative -mt-28 px-5 pb-5 pt-6 text-white">
+            <span className="inline-flex items-center rounded-full bg-[#F5B800] px-2.5 py-0.5 text-[11px] font-bold text-[#002147]">
+              Polo Oficial • Alto Taquari - MT
+            </span>
+            <h1 className="mt-2 text-xl font-bold leading-snug tracking-tight">
+              Sua faculdade com suporte presencial perto de você
+            </h1>
+            <p className="mt-1 text-xs leading-relaxed text-white/85">
+              {POLO_INFO.tagline}
+            </p>
+          </div>
+        </section>
+
+        {/* Faixa de destaques */}
+        <div className="mt-3 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-center shadow-sm">
+          <div>
+            <p className="text-sm font-bold text-[#003A70]">+500</p>
+            <p className="text-[11px] text-slate-500">Cursos EAD</p>
+          </div>
+          <div className="border-x border-slate-200/80">
+            <p className="text-sm font-bold text-[#003A70]">Nota 5</p>
+            <p className="text-[11px] text-slate-500">No MEC</p>
+          </div>
+          <div>
+            <p className="text-sm font-bold text-[#003A70]">Seg–Sáb</p>
+            <p className="text-[11px] text-slate-500">Suporte local</p>
+          </div>
+        </div>
 
         {/* Seletor Candidato vs Aluno */}
         <div
           role="tablist"
           aria-label="Perfil de acesso"
-          className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm"
+          className="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-sm"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'candidato'}
             onClick={() => setActiveTab('candidato')}
-            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${
               activeTab === 'candidato'
                 ? 'bg-[#003A70] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
@@ -94,7 +128,7 @@ function App() {
             role="tab"
             aria-selected={activeTab === 'aluno'}
             onClick={() => setActiveTab('aluno')}
-            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${
               activeTab === 'aluno'
                 ? 'bg-[#003A70] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
@@ -106,74 +140,81 @@ function App() {
         </div>
 
         {/* Conteúdo por perfil */}
-        {activeTab === 'candidato' ? (
-          <section aria-label="Opções para candidatos" className="space-y-3">
-            <ActionCard
-              variant="whatsapp"
-              title="Falar com o polo no WhatsApp"
-              description="Tire dúvidas sobre valores, bolsas, transferência e matrícula gratuita."
-              actionLabel="Chamar no WhatsApp"
-              href={buildWhatsAppUrl(POLO_INFO.whatsappCandidateMessage)}
-              icon={<MessageCircle className="h-5 w-5" />}
-            />
+        <div className="mt-4">
+          {activeTab === 'candidato' ? (
+            <section aria-label="Opções para candidatos" className="space-y-3">
+              <ActionCard
+                variant="whatsapp"
+                title="Falar com o polo no WhatsApp"
+                description="Tire dúvidas sobre valores, bolsas, transferência e matrícula gratuita."
+                actionLabel="Chamar no WhatsApp"
+                href={buildWhatsAppUrl(POLO_INFO.whatsappCandidateMessage)}
+                icon={<MessageCircle className="h-5 w-5" />}
+              />
 
-            <CourseQuickForm />
+              <CourseQuickForm />
 
-            <ActionCard
-              variant="primary"
-              title="Ver catálogo de cursos e se inscrever"
-              description="Mais de 500 cursos EAD e semipresenciais com suporte presencial em Alto Taquari."
-              actionLabel="Acessar cursos Uninter"
-              href={POLO_INFO.coursesUrl}
-              icon={<GraduationCap className="h-5 w-5" />}
-            />
+              <ActionCard
+                variant="primary"
+                title="Ver catálogo de cursos e se inscrever"
+                description="Mais de 500 cursos EAD e semipresenciais com suporte presencial em Alto Taquari."
+                actionLabel="Acessar cursos Uninter"
+                href={POLO_INFO.coursesUrl}
+                icon={<GraduationCap className="h-5 w-5" />}
+              />
 
-            <ActionCard
-              title="Conhecer o portal oficial Uninter"
-              description="Informações institucionais, formas de ingresso e diferenciais."
-              actionLabel="Abrir uninter.com"
-              href={POLO_INFO.portalUrl}
-              icon={<Globe className="h-5 w-5" />}
-            />
-          </section>
-        ) : (
-          <section aria-label="Opções para alunos" className="space-y-3">
-            <ActionCard
-              variant="primary"
-              title="Entrar no Univirtus (AVA)"
-              description="Acesse suas aulas, disciplinas, provas, notas, boletos e materiais do curso."
-              actionLabel="Acessar Univirtus"
-              href={POLO_INFO.univirtusUrl}
-              icon={<BookOpen className="h-5 w-5" />}
-            />
+              <ActionCard
+                title="Conhecer o portal oficial Uninter"
+                description="Informações institucionais, formas de ingresso e diferenciais."
+                actionLabel="Abrir uninter.com"
+                href={POLO_INFO.portalUrl}
+                icon={<Globe className="h-5 w-5" />}
+              />
+            </section>
+          ) : (
+            <section aria-label="Opções para alunos" className="space-y-3">
+              <ActionCard
+                variant="primary"
+                title="Entrar no Univirtus (AVA)"
+                description="Acesse suas aulas, disciplinas, provas, notas, boletos e materiais do curso."
+                actionLabel="Acessar Univirtus"
+                href={POLO_INFO.univirtusUrl}
+                icon={<BookOpen className="h-5 w-5" />}
+              />
 
-            <ActionCard
-              variant="whatsapp"
-              title="Suporte ao aluno no WhatsApp"
-              description="Atendimento do polo para provas presenciais, documentos e orientações."
-              actionLabel="Falar com a secretaria"
-              href={buildWhatsAppUrl(POLO_INFO.whatsappStudentMessage)}
-              icon={<MessageCircle className="h-5 w-5" />}
-            />
-          </section>
-        )}
+              <ActionCard
+                variant="whatsapp"
+                title="Suporte ao aluno no WhatsApp"
+                description="Atendimento do polo para provas presenciais, documentos e orientações."
+                actionLabel="Falar com a secretaria"
+                href={buildWhatsAppUrl(POLO_INFO.whatsappStudentMessage)}
+                icon={<MessageCircle className="h-5 w-5" />}
+              />
+            </section>
+          )}
+        </div>
 
-        {/* Bloco fixo de localização e horário do polo */}
+        {/* Bloco de localização e horário do polo */}
         <section
           aria-label="Endereço e horário do polo"
-          className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+          className="mt-5 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm"
         >
-          <div className="flex items-start gap-2.5 text-sm text-slate-800">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#003A70]" />
-            <div>
-              <p className="font-semibold">Onde fica o polo</p>
-              <p className="mt-0.5 text-[13px] text-slate-600">{POLO_INFO.address}</p>
+          <div className="flex items-start gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#003A70]/[0.07] text-[#003A70]">
+              <MapPin className="h-4 w-4" />
             </div>
-          </div>
-
-          <div className="mt-2.5 flex items-center gap-2.5 text-[13px] text-slate-600">
-            <Clock className="h-4 w-4 shrink-0 text-[#003A70]" />
-            <span>{POLO_INFO.hours}</span>
+            <div>
+              <p className="text-sm font-bold text-slate-900">
+                Visite nosso polo
+              </p>
+              <p className="mt-0.5 text-[13px] text-slate-600">
+                {POLO_INFO.address}
+              </p>
+              <div className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
+                <Clock className="h-3.5 w-3.5 text-[#003A70]" />
+                <span>{POLO_INFO.hours}</span>
+              </div>
+            </div>
           </div>
 
           <div className="mt-3.5 grid grid-cols-2 gap-2">
@@ -212,7 +253,7 @@ function App() {
             href={POLO_INFO.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-medium text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:text-slate-900"
           >
             <Instagram className="h-3.5 w-3.5 text-[#003A70]" />
             {POLO_INFO.instagramHandle}

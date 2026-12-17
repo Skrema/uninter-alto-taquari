@@ -20,45 +20,47 @@ function ActionCard({
 }: ActionCardProps) {
   const cardClasses =
     variant === 'primary'
-      ? 'bg-[#003A70] border-[#003A70] text-white hover:bg-[#002F5C]'
+      ? 'bg-[#003A70] border-[#003A70] text-white shadow-md shadow-[#003A70]/15 hover:bg-[#003261]'
       : variant === 'whatsapp'
-        ? 'bg-[#166534] border-[#166534] text-white hover:bg-[#14532D]'
-        : 'bg-white border-slate-200 text-slate-900 hover:border-slate-300 hover:bg-slate-50/70';
+        ? 'bg-[#15803D] border-[#15803D] text-white shadow-md shadow-emerald-900/15 hover:bg-[#166534]'
+        : 'bg-white border-slate-200/90 text-slate-900 shadow-sm hover:border-slate-300 hover:shadow-md';
 
   const iconClasses =
     variant === 'default'
-      ? 'bg-slate-100 text-[#003A70]'
+      ? 'bg-[#003A70]/[0.07] text-[#003A70]'
       : 'bg-white/15 text-white';
 
   const descClasses =
     variant === 'default' ? 'text-slate-600' : 'text-white/85';
 
   const actionClasses =
-    variant === 'default' ? 'text-[#003A70]' : 'text-[#F5B800]';
+    variant === 'default'
+      ? 'bg-slate-100 text-[#003A70] group-hover:bg-[#003A70] group-hover:text-white'
+      : 'bg-white/15 text-[#F5B800] group-hover:bg-white/25';
 
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group flex items-start gap-3.5 rounded-2xl border p-4 transition-colors shadow-sm ${cardClasses}`}
+      className={`group flex items-start gap-3.5 rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${cardClasses}`}
     >
       <div
-        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconClasses}`}
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${iconClasses}`}
       >
         {icon}
       </div>
 
       <div className="min-w-0 flex-1">
-        <h2 className="text-[15px] font-semibold leading-snug">{title}</h2>
+        <h2 className="text-[15px] font-bold leading-snug">{title}</h2>
         <p className={`mt-1 text-[13px] leading-relaxed ${descClasses}`}>
           {description}
         </p>
         <span
-          className={`mt-2.5 inline-flex items-center gap-1 text-[13px] font-semibold ${actionClasses}`}
+          className={`mt-3 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${actionClasses}`}
         >
           {actionLabel}
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
     </a>

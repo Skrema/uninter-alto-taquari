@@ -160,7 +160,7 @@ function App() {
               <CourseQuickForm />
 
               <ActionCard
-                title="Agendar orientação com o Orientador Murillo"
+                title="Agendar orientação com o Professor Murillo Philip"
                 description="Terça a Sábado, das 09h às 20h (Horário de Brasília/São Paulo)."
                 details={[
                   'Fuso horário: verifique no canto superior direito da agenda. Alto Taquari segue Brasília, mas seu aparelho pode exibir no horário de MT (-1h).',
@@ -241,7 +241,7 @@ function App() {
               />
 
               <ActionCard
-                title="Agendar orientação com o Orientador Murillo"
+                title="Agendar orientação com o Professor Murillo Philip"
                 description="Terça a Sábado, das 09h às 20h (Horário de Brasília/São Paulo)."
                 details={[
                   'Fuso horário: verifique no canto superior direito da agenda. Alto Taquari segue Brasília, mas seu aparelho pode exibir no horário de MT (-1h).',

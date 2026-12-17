@@ -20,6 +20,8 @@ export const POLO_INFO = {
   studentPaymentsUrl: 'https://login.uninter.com/pagamentos',
   studentDigitalSecretaryUrl: 'https://login.uninter.com/secretariadigital',
   studentServicePricesUrl: 'https://www.uninter.com/tabela-de-precos-de-servicos/',
+  scheduleOrientationUrl:
+    'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1i9ZYDh6xmqwJkMmH-OLMqRQW5SBVtTbOSjAk2QR7LJO4d6dqC2dOKi5Bv_18CS2yWf6ogOLUI',
   coursesUrl:
     'https://www.uninter.com/graduacao/a-distancia/?utm_source=instagram&utm_medium=bio&utm_campaign=polo_alto_taquari',
   portalUrl:

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Award,
   BookOpen,
+  CalendarCheck,
   Check,
   ClipboardList,
   Clock,
@@ -159,6 +160,14 @@ function App() {
               <CourseQuickForm />
 
               <ActionCard
+                title="Agendar orientação com o Orientador Murillo"
+                description="Escolha o melhor dia e horário para atendimento personalizado sobre seu curso ou matrícula."
+                actionLabel="Agendar horário"
+                href={POLO_INFO.scheduleOrientationUrl}
+                icon={<CalendarCheck className="h-5 w-5" />}
+              />
+
+              <ActionCard
                 variant="primary"
                 title="Ver catálogo de cursos e se inscrever"
                 description="Mais de 500 cursos EAD e semipresenciais com suporte presencial em Alto Taquari."
@@ -225,6 +234,14 @@ function App() {
                 actionLabel="Falar com a secretaria"
                 href={buildWhatsAppUrl(POLO_INFO.whatsappStudentMessage)}
                 icon={<MessageCircle className="h-5 w-5" />}
+              />
+
+              <ActionCard
+                title="Agendar orientação com o Orientador Murillo"
+                description="Marque um horário para tirar dúvidas acadêmicas, organizar estudos ou atendimento no polo."
+                actionLabel="Agendar horário"
+                href={POLO_INFO.scheduleOrientationUrl}
+                icon={<CalendarCheck className="h-5 w-5" />}
               />
             </section>
           )}

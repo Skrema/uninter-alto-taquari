@@ -1,18 +1,52 @@
 import { useState, type FormEvent } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, TrendingUp } from 'lucide-react';
 import { COURSE_MODALITIES, buildWhatsAppUrl } from '../data/links';
 
-const POPULAR_COURSES = [
-  'Pedagogia',
-  'Administração',
-  'Educação Física',
-  'Engenharia',
-  'Sistemas (ADS)',
-] as const;
+type Modality = (typeof COURSE_MODALITIES)[number];
+
+const TRENDING_BY_MODALITY: Record<Modality, readonly string[]> = {
+  'Graduação EAD': [
+    'Pedagogia',
+    'Administração',
+    'Agronomia',
+    'Educação Física',
+    'Sistemas (ADS)',
+  ],
+  'Pós-Graduação': [
+    'MBA em Agronegócio',
+    'Gestão Escolar',
+    'Psicopedagogia',
+    'Gestão de Pessoas',
+    'Segurança do Trabalho',
+  ],
+  'Curso Técnico': [
+    'Enfermagem',
+    'Agropecuária',
+    'Segurança do Trabalho',
+    'Administração',
+    'Logística',
+  ],
+  Profissionalizante: [
+    'Auxiliar Administrativo',
+    'Marketing Digital',
+    'Gestão Financeira',
+    'Excel Avançado',
+    'Atendimento ao Cliente',
+  ],
+};
 
 function CourseQuickForm() {
-  const [modality, setModality] = useState<string>(COURSE_MODALITIES[0]);
+  const [modality, setModality] = useState<Modality>(COURSE_MODALITIES[0]);
   const [courseInterest, setCourseInterest] = useState('');
+
+  const trendingCourses = TRENDING_BY_MODALITY[modality];
+
+  const handleModalityChange = (nextModality: Modality) => {
+    setModality(nextModality);
+    if (TRENDING_BY_MODALITY[modality].includes(courseInterest)) {
+      setCourseInterest('');
+    }
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -48,7 +82,7 @@ function CourseQuickForm() {
             <button
               key={item}
               type="button"
-              onClick={() => setModality(item)}
+              onClick={() => handleModalityChange(item)}
               className={`rounded-xl border px-3 py-2 text-left text-[13px] font-semibold transition-all ${
                 isSelected
                   ? 'border-[#003A70] bg-[#003A70] text-white shadow-sm'
@@ -61,24 +95,31 @@ function CourseQuickForm() {
         })}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {POPULAR_COURSES.map((course) => {
-          const active = courseInterest === course;
-          return (
-            <button
-              key={course}
-              type="button"
-              onClick={() => setCourseInterest(active ? '' : course)}
-              className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                active
-                  ? 'border-[#003A70] bg-[#003A70]/10 text-[#003A70]'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
-              }`}
-            >
-              {course}
-            </button>
-          );
-        })}
+      <div className="mt-3.5">
+        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+          <TrendingUp className="h-3.5 w-3.5 text-[#003A70]" />
+          <span>Cursos em alta</span>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {trendingCourses.map((course) => {
+            const active = courseInterest === course;
+            return (
+              <button
+                key={course}
+                type="button"
+                onClick={() => setCourseInterest(active ? '' : course)}
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                  active
+                    ? 'border-[#003A70] bg-[#003A70]/10 text-[#003A70]'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
+                }`}
+              >
+                {course}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <label htmlFor="course-interest" className="sr-only">

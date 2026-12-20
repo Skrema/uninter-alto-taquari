@@ -10,8 +10,7 @@ export const HOLIDAY_BANNER = {
 };
 
 // Cole aqui o link oficial de avaliação do polo no Google quando disponível
-// Exemplo: 'https://g.page/r/SEU-CODIGO/review'
-export const GOOGLE_REVIEW_URL = '';
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CY-OwUrHuQLpEAE/review';
 
 export type AudienceTab = 'candidato' | 'aluno';
 
@@ -27,18 +26,18 @@ export const HERO_PHOTO_FILE = 'polo/fachada.jpg';
 export const POLO_PHOTOS: PoloPhoto[] = [
   {
     file: 'polo/fachada.jpg',
-    alt: 'Fachada do Polo Uninter Alto Taquari - MT',
-    caption: 'Fachada do polo',
+    alt: 'Fachada frontal do Polo Uninter Alto Taquari - MT',
+    caption: 'Fachada frontal',
   },
   {
-    file: 'polo/recepcao.jpg',
-    alt: 'Recepção e atendimento do Polo Uninter Alto Taquari',
-    caption: 'Recepção',
+    file: 'polo/entrada.jpg',
+    alt: 'Entrada do Polo Uninter Alto Taquari - MT',
+    caption: 'Entrada do polo',
   },
   {
-    file: 'polo/sala-estudos.jpg',
-    alt: 'Espaço de estudos e provas do Polo Uninter Alto Taquari',
-    caption: 'Espaço de estudos',
+    file: 'polo/placa.jpg',
+    alt: 'Detalhe da fachada e placa do Polo Uninter Alto Taquari - MT',
+    caption: 'Identificação',
   },
 ];
 

@@ -1,3 +1,7 @@
+import fachadaImg from '../assets/polo/fachada.jpg';
+import entradaImg from '../assets/polo/entrada.jpg';
+import placaImg from '../assets/polo/placa.jpg';
+
 // ============================================================================
 // CONFIGURAÇÃO RÁPIDA DO POLO (edite aqui quando precisar atualizar links/avisos)
 // ============================================================================
@@ -15,27 +19,26 @@ export const GOOGLE_REVIEW_URL = 'https://g.page/r/CY-OwUrHuQLpEAE/review';
 export type AudienceTab = 'candidato' | 'aluno';
 
 export interface PoloPhoto {
-  file: string;
+  src: string;
   alt: string;
   caption: string;
 }
 
-// Fotos reais do polo (salve os arquivos dentro de `public/polo/`)
-export const HERO_PHOTO_FILE = 'polo/fachada.jpg';
+export const HERO_PHOTO_SRC = fachadaImg;
 
 export const POLO_PHOTOS: PoloPhoto[] = [
   {
-    file: 'polo/fachada.jpg',
+    src: fachadaImg,
     alt: 'Fachada frontal do Polo Uninter Alto Taquari - MT',
     caption: 'Fachada frontal',
   },
   {
-    file: 'polo/entrada.jpg',
+    src: entradaImg,
     alt: 'Entrada do Polo Uninter Alto Taquari - MT',
     caption: 'Entrada do polo',
   },
   {
-    file: 'polo/placa.jpg',
+    src: placaImg,
     alt: 'Detalhe da fachada e placa do Polo Uninter Alto Taquari - MT',
     caption: 'Identificação',
   },

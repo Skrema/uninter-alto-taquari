@@ -29,7 +29,7 @@ import PoloGallery from './components/PoloGallery';
 import {
   ENROLLMENT_DOCUMENTS,
   GOOGLE_REVIEW_URL,
-  HERO_PHOTO_FILE,
+  HERO_PHOTO_SRC,
   HOLIDAY_BANNER,
   POLO_INFO,
   buildWhatsAppUrl,
@@ -38,11 +38,8 @@ import {
 import { trackClick } from './utils/analytics';
 import { getPoloOpenStatus } from './utils/poloHours';
 
-const HERO_IMAGE_URL = `${import.meta.env.BASE_URL}${HERO_PHOTO_FILE}`;
-
 function App() {
   const [activeTab, setActiveTab] = useState<AudienceTab>('candidato');
-  const [heroImageFailed, setHeroImageFailed] = useState(false);
   const [copiedAddress, setCopiedAddress] = useState(false);
   const [openStatus, setOpenStatus] = useState(() => getPoloOpenStatus());
 
@@ -133,25 +130,16 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-[480px] px-4 py-5">
-        {/* Hero visual do Polo (foto real do polo ou banner institucional limpo) */}
+        {/* Hero visual do Polo */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#002855] via-[#003A70] to-[#001F40] shadow-lg shadow-[#003A70]/15">
-          {!heroImageFailed && (
-            <>
-              <img
-                src={HERO_IMAGE_URL}
-                alt="Fachada do Polo Uninter Alto Taquari - MT"
-                onError={() => setHeroImageFailed(true)}
-                className="h-44 w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#001F40] via-[#002855]/80 to-[#002855]/15" />
-            </>
-          )}
+          <img
+            src={HERO_PHOTO_SRC}
+            alt="Fachada frontal do Polo Uninter Alto Taquari - MT"
+            className="h-44 w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#001F40] via-[#002855]/80 to-[#002855]/15" />
 
-          <div
-            className={`relative px-5 pb-5 text-white ${
-              heroImageFailed ? 'pt-6' : '-mt-28 pt-6'
-            }`}
-          >
+          <div className="relative -mt-28 px-5 pb-5 pt-6 text-white">
             <span className="inline-flex items-center rounded-full bg-[#F5B800] px-2.5 py-0.5 text-[11px] font-bold text-[#002147]">
               Polo Oficial • Alto Taquari - MT
             </span>

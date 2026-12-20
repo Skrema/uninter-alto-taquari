@@ -1,40 +1,5 @@
-import { useState } from 'react';
 import { Camera, ExternalLink } from 'lucide-react';
-import { POLO_INFO, POLO_PHOTOS, type PoloPhoto } from '../data/links';
-
-function GalleryTile({ photo }: { photo: PoloPhoto }) {
-  const [failed, setFailed] = useState(false);
-  const src = `${import.meta.env.BASE_URL}${photo.file}`;
-
-  if (failed) {
-    return (
-      <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 p-2 text-center">
-        <Camera className="h-4 w-4 text-slate-400" />
-        <p className="mt-1 text-[11px] font-semibold text-slate-600">
-          {photo.caption}
-        </p>
-        <p className="mt-0.5 text-[10px] text-slate-400">
-          public/{photo.file}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <figure className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-      <img
-        src={src}
-        alt={photo.alt}
-        loading="lazy"
-        onError={() => setFailed(true)}
-        className="aspect-[4/3] w-full object-cover"
-      />
-      <figcaption className="bg-white px-2 py-1 text-center text-[11px] font-medium text-slate-700">
-        {photo.caption}
-      </figcaption>
-    </figure>
-  );
-}
+import { POLO_INFO, POLO_PHOTOS } from '../data/links';
 
 function PoloGallery() {
   return (
@@ -63,7 +28,20 @@ function PoloGallery() {
 
       <div className="mt-3 grid grid-cols-3 gap-2">
         {POLO_PHOTOS.map((photo) => (
-          <GalleryTile key={photo.file} photo={photo} />
+          <figure
+            key={photo.caption}
+            className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <figcaption className="bg-white px-2 py-1 text-center text-[11px] font-medium text-slate-700">
+              {photo.caption}
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>

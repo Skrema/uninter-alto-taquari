@@ -9,6 +9,7 @@ interface ActionCardProps {
   icon: ReactNode;
   variant?: 'primary' | 'whatsapp' | 'default';
   details?: string[];
+  onTrack?: () => void;
 }
 
 function ActionCard({
@@ -19,6 +20,7 @@ function ActionCard({
   icon,
   variant = 'default',
   details,
+  onTrack,
 }: ActionCardProps) {
   const cardClasses =
     variant === 'primary'
@@ -45,6 +47,7 @@ function ActionCard({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={onTrack}
       className={`group flex items-start gap-3.5 rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${cardClasses}`}
     >
       <div
